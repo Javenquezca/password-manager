@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-screen bg-gray-50">
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-xl font-bold text-gray-800 mb-6 text-center">Iniciar Sesión</h2>
+
+    {% if error %}
+      <p class="text-red-500 mb-4">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="{% url 'usuarios:login' %}" class="flex flex-col gap-4">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Usuario"
+             class="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500" required>
+      <input type="password" name="password" placeholder="Contraseña"
+             class="border rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500" required>
+
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Ingresar</button>
+    </form>
+
+    <p class="mt-6 text-center text-gray-600">
+      ¿No tienes cuenta?
+      <a href="{% url 'usuarios:register' %}" class="text-blue-600 hover:underline">Regístrate aquí</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestor de Contraseñas{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav class="bg-indigo-600 text-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="{% url 'passwords:dashboard' %}" class="text-xl font-bold">🔐 Gestor</a>
+            <div class="space-x-4">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'passwords:dashboard' %}" class="hover:underline">Mis Contraseñas</a>
+                    <a href="{% url 'passwords:add_password' %}" class="hover:underline">Agregar</a>
+                    <a href="{% url 'usuarios:logout' %}" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm">Cerrar Sesión</a>
+                {% else %}
+                    <a href="{% url 'usuarios:login' %}" class="hover:underline">Iniciar Sesión</a>
+                    <a href="{% url 'usuarios:register' %}" class="hover:underline">Registrarse</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="container mx-auto flex-1 px-4 py-6">
+        {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                    <div class="p-3 rounded mb-2
+                        {% if message.tags == 'success' %}bg-green-100 text-green-700
+                        {% elif message.tags == 'error' %}bg-red-100 text-red-700
+                        {% else %}bg-gray-100 text-gray-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-gray-300 text-center py-3">
+        <p>&copy; {{ now|date:"Y" }} Gestor de Contraseñas. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
